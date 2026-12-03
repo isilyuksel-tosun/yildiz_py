@@ -48,8 +48,8 @@ yildiz_py/
 
 1. **Başlangıç Konumlandırma (`go_to_goal`):**  
    Kaplumbağanın mevcut konumu $(x, y, \theta)$ ile hedef konum $(x_d, y_d) = (3.0, 3.0)$ arasındaki Öklid mesafesi ve hedef açısı aşağıdaki bağıntılarla hesaplanır:
-   $$d = \sqrt{(x_d - x)^2 + (y_d - y)^2}, \quad \theta_d = \operatorname{atan2}(y_d - y,\ x_d - x)$$
-   Açısal hata $e_\theta = \operatorname{normalize}(\theta_d - \theta)$ oransal kontrolcü ($K_\omega$) ile sıfırlanırken doğrusal hız $v = \min(K_v \cdot d,\ v_{\max})$ ile hedefe yaklaşılır. Hedefe ulaşıldığında yönelim açısı $\theta = 0\text{ rad}$ ($0^\circ$) olacak şekilde hizalanır.
+   $$d = \sqrt{(x_d - x)^2 + (y_d - y)^2}, \quad \theta_d = \mathrm{atan2}(y_d - y,\ x_d - x)$$
+   Açısal hata $e_\theta = \mathrm{normalize}(\theta_d - \theta)$ oransal kontrolcü ($K_\omega$) ile sıfırlanırken doğrusal hız $v = \min(K_v \cdot d,\ v_{\max})$ ile hedefe yaklaşılır. Hedefe ulaşıldığında yönelim açısı $\theta = 0\text{ rad}$ ($0^\circ$) olacak şekilde hizalanır.
 
 2. **Sahne Temizleme (Bonus `/clear` Servisi):**  
    Başlangıç konumuna ilerlerken oluşan izi silmek amacıyla çizime başlamadan önce `std_srvs/srv/Empty` tipindeki `/clear` servisi asenkron olarak çağrılır.
